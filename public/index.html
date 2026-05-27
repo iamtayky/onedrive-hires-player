@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OneDrive Hi-Res Player</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">OneDrive Hi-Res Player</p>
+        <h1>Nghe FLAC/hi-res từ link OneDrive công khai</h1>
+        <p class="muted">Dán link chia sẻ OneDrive, lưu playlist cục bộ trên trình duyệt, phát qua HTML5 Audio với backend proxy hỗ trợ Range để tua bài.</p>
+      </div>
+      <div class="status-card">
+        <span id="codecStatus">Đang kiểm tra FLAC…</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <form id="addForm" class="grid-form">
+        <label>
+          Tên bài
+          <input id="titleInput" type="text" placeholder="Ví dụ: Nam Cường - Bay Giữa Ngân Hà" autocomplete="off" />
+        </label>
+        <label>
+          Link OneDrive công khai
+          <input id="urlInput" type="url" placeholder="https://1drv.ms/... hoặc https://...sharepoint.com/..." required />
+        </label>
+        <button type="submit">Thêm vào playlist</button>
+      </form>
+      <p class="hint">Link phải là link chia sẻ công khai hoặc “Anyone with the link can view”. Không cần API key Microsoft.</p>
+    </section>
+
+    <section class="player panel">
+      <div class="cover" id="cover">FLAC</div>
+      <div class="track-meta">
+        <h2 id="nowTitle">Chưa chọn bài</h2>
+        <p id="nowUrl" class="muted">Thêm một link OneDrive để bắt đầu.</p>
+      </div>
+      <audio id="audio" controls preload="metadata"></audio>
+      <div class="controls-row">
+        <button id="prevBtn" type="button">Trước</button>
+        <button id="nextBtn" type="button">Tiếp</button>
+        <button id="copyBtn" type="button">Sao chép stream URL</button>
+      </div>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Playlist</h2>
+        <button id="clearBtn" class="danger" type="button">Xóa playlist</button>
+      </div>
+      <ul id="playlist" class="playlist"></ul>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
